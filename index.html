@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F19">
+<title>DENTESTOR — معرض الأعمال</title>
+<style>
+  :root {
+    --bg: #0B0F19;
+    --card: #131A2A;
+    --gold: #E5B95C;
+    --gold-soft: rgba(229, 185, 92, 0.15);
+    --cyan: #38BDF8;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.6;
+    padding-bottom: 85px;
+  }
+  .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+  header {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 15, 25, 0.92);
+    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+  .logo span { color: var(--text); font-weight: 400; font-size: 12px; display: block; letter-spacing: 0; }
+  .badge-live {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--cyan);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .hero {
+    text-align: center;
+    padding: 28px 16px;
+    background: radial-gradient(circle at top, rgba(229, 185, 92, 0.14), transparent 70%);
+    border-radius: 24px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+  .hero h1 { font-size: 25px; margin-bottom: 8px; line-height: 1.4; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: var(--muted); font-size: 13.5px; }
+  .projects { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .card-banner {
+    height: 115px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; padding: 14px; text-align: center;
+  }
+  .card-tag {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+    padding: 3px 10px; border-radius: 8px; font-size: 11px; color: var(--gold);
+  }
+  .card-body { padding: 16px; }
+  .card-title { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
+  .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .actions { display: flex; gap: 10px; }
+  .btn-demo {
+    flex: 1; background: var(--gold); color: #0B0F19;
+    text-align: center; padding: 11px; border-radius: 12px;
+    font-weight: bold; font-size: 14px; text-decoration: none;
+  }
+  .btn-order {
+    background: var(--gold-soft); color: var(--gold);
+    border: 1px solid rgba(229, 185, 92, 0.3);
+    padding: 11px 16px; border-radius: 12px;
+    font-weight: bold; font-size: 14px; text-decoration: none;
+  }
+  .floating-wa {
+    position: fixed; bottom: 16px; left: 16px; right: 16px;
+    max-width: 568px; margin: 0 auto;
+    background: #22C55E; color: #fff; text-align: center;
+    padding: 14px; border-radius: 16px; font-weight: bold;
+    text-decoration: none; box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+    z-index: 60;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">DENTESTOR <span>لتطوير المنصات والأنظمة الذكية</span></div>
+    <div class="badge-live">معرض الأعمال</div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1>نحوّل مشروعك لـ <em>منصة إلكترونية</em> متكاملة</h1>
+    <p>اضغط على "معاينة حية" تحت أي نموذج لتجربة التصميم وسرعة الأداء مباشرة.</p>
+  </section>
+
+  <div class="projects" id="projectsList"></div>
+</div>
+
+<a class="floating-wa" href="https://wa.meً%20يا%20يوسف،%20شوفت%20معرض%20أعمال%20Dentestor%20وعايز%20أستفسر%20عن%20تصميم%20منصة" target="_blank">
+  تواصل على واتساب لطلب مشروعك
+</a>
+
+<script>
+  const PROJECTS = [
+    {
+      title: "متجر إيطاليانو — ITALIANO",
+      tag: "متجر ملابس فاخر",
+      bg: "linear-gradient(135deg, #1E1E1E, #090909)",
+      banner: "ITALIANO", color: "#E5B95C",
+      desc: "متجر ملابس رجالي بتصميم أسود وذهبي، اختيار مقاسات وألوان، وسلة مشتريات ذكية.",
+      link: "italiano.html"
+    },
+    {
+      title: "متجر كابتن كيرلس إسكندر",
+      tag: "متجر رياضي",
+      bg: "linear-gradient(135deg, #0F2942, #091524)",
+      banner: "CAP KEROLES", color: "#38BDF8",
+      desc: "متجر رسمي لعرض السنيكرز والاكسسوارات والعطور بتجربة تصفح سريعة ومرتبة.",
+      link: "keroles.html"
+    },
+    {
+      title: "نموذج موقع / منصة (1)",
+      tag: "تصميم مخصص",
+      bg: "linear-gradient(135deg, #1E3A8A, #172554)",
+      banner: "PROJECT 01", color: "#93C5FD",
+      desc: "نموذج موقع إلكتروني متجاوب مع شاشات الموبايل والكمبيوتر.",
+      link: "project1.html"
+    },
+    {
+      title: "نموذج موقع / منصة (2)",
+      tag: "تصميم مخصص",
+      bg: "linear-gradient(135deg, #064E3B, #022C22)",
+      banner: "PROJECT 02", color: "#6EE7B7",
+      desc: "نموذج موقع إلكتروني بواجهة مستخدم عصرية وسريعة.",
+      link: "project2.html"
+    },
+    {
+      title: "نموذج موقع / منصة (3)",
+      tag: "تصميم مخصص",
+      bg: "linear-gradient(135deg, #4C1D95, #2E1065)",
+      banner: "PROJECT 03", color: "#C4B5FD",
+      desc: "نموذج موقع تفاعلي قابل للتعديل حسب نشاط العميل.",
+      link: "project3.html"
+    },
+    {
+      title: "نموذج موقع / منصة (4)",
+      tag: "تصميم مخصص",
+      bg: "linear-gradient(135deg, #7C2D12, #431407)",
+      banner: "PROJECT 04", color: "#FDBA74",
+      desc: "نموذج موقع إلكتروني متكامل الأركان.",
+      link: "project4.html"
+    }
+  ];
+
+  document.getElementById('projectsList').innerHTML = PROJECTS.map(p => `
+    <div class="card">
+      <div class="card-banner" style="background: ${p.bg}">
+        <span class="card-tag">${p.tag}</span>
+        <h2 style="color: ${p.color}; letter-spacing: 2px; font-size: 22px;">${p.banner}</h2>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.title}</div>
+        <p class="card-desc">${p.desc}</p>
+        <div class="actions">
+          <a href="${p.link}" class="btn-demo">معاينة حية 👁️</a>
+          <a href="https://wa.me{encodeURIComponent(p.title)}" class="btn-order">اطلب زيه</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>

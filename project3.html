@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة مس أميرة | للغة العربية</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif;scroll-behavior:smooth}
+body{background:#12060c;color:#fff;overflow-x:hidden}
+nav{background:#1f0a14;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:1000}
+.logo{font-size:24px;font-weight:900;color:#fce7f3}.logo span{color:#fbbf24}
+.nav-btns{display:flex;gap:8px}
+.btn-login{background:transparent;border:1.5px solid #fbbf24;color:#fbbf24;padding:7px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-reg{background:linear-gradient(135deg,#9d174d,#d97706);border:none;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{padding:50px 6%;background:radial-gradient(circle,#4c0519 0%,#12060c 80%);border-bottom:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:25px}
+.hero-text{flex:1;min-width:270px;max-width:600px;text-align:right}
+.brand-title{font-size:clamp(34px,5.5vw,56px);font-weight:900;color:#fbbf24;margin-bottom:10px}
+.slogan{background:rgba(251,191,36,.15);border:1.5px solid #fbbf24;color:#fef3c7;padding:7px 18px;border-radius:50px;display:inline-block;font-size:15px;font-weight:bold;margin-bottom:14px}
+.hero h1{font-size:clamp(24px,4vw,34px);margin-bottom:12px}.dynamic{color:#f472b6}
+.hero p{color:#fbcfe8;font-size:15px;line-height:1.6;margin-bottom:20px}
+.btn-main{background:linear-gradient(135deg,#be185d,#b45309);color:#fff;padding:12px 28px;border-radius:10px;font-size:16px;font-weight:900;text-decoration:none;display:inline-block;border:1px solid #fbbf24}
+.t-card{background:#1f0a14;border:2px solid #fbbf24;border-radius:20px;padding:24px;width:275px;margin:auto;text-align:center}
+.t-emblem{width:110px;height:110px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#be185d,#d97706);display:flex;align-items:center;justify-content:center;font-size:48px;border:3px solid #fef3c7}
+.section-title{text-align:center;font-size:28px;color:#fbbf24;margin:40px 0 6px;font-weight:900}
+.section-sub{text-align:center;color:#f9a8d4;margin-bottom:20px;font-size:14px}
+.plan-toggle{display:flex;justify-content:center;gap:10px;margin-bottom:28px}
+.toggle-btn{background:#1f0a14;border:2px solid #fbbf24;color:#fef3c7;padding:10px 24px;border-radius:50px;font-size:15px;font-weight:900;cursor:pointer}
+.toggle-btn.active{background:linear-gradient(135deg,#be185d,#d97706);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px;padding:0 6% 50px;max-width:1200px;margin:auto}
+.card{background:#1f0a14;border:1px solid #831843;border-radius:16px;padding:22px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.tag{background:rgba(251,191,36,.16);color:#fde68a;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-block;margin:8px 0}
+.price-tag{font-size:26px;font-weight:900;color:#fbbf24;margin:6px 0 10px}.price-tag small{font-size:13px;color:#fbcfe8;font-weight:400}
+.card p{color:#f9a8d4;font-size:14px;margin-bottom:16px}
+.card button{background:linear-gradient(135deg,#be185d,#d97706);color:#fff;border:none;padding:11px;width:100%;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:22px;color:#f9a8d4;font-size:13px;background:#0a0306;border-top:1px solid #831843}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,3,6,.9);justify-content:center;align-items:center;z-index:3000;padding:15px}
+.modal-box{background:#1f0a14;border:2px solid #fbbf24;padding:22px;border-radius:16px;width:100%;max-width:410px;text-align:center;position:relative;max-height:92vh;overflow-y:auto}
+.close-x{position:absolute;top:10px;left:16px;font-size:24px;cursor:pointer;color:#fde68a}
+.modal-box input,.modal-box select{width:100%;padding:9px 11px;margin:6px 0;background:#12060c;border:1px solid #db2777;color:#fff;border-radius:8px;font-size:14px}
+.ref-box{background:#12060c;border:2px dashed #fbbf24;padding:10px;border-radius:8px;margin:8px 0}
+.ref-code{font-size:20px;font-weight:900;color:#fbbf24;letter-spacing:1.5px;margin:4px 0}
+.btn-instant{background:#059669;color:#fff;border:none;padding:11px;width:100%;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+.wa-float{position:fixed;bottom:20px;left:20px;background:#25d366;color:#fff;padding:11px 16px;border-radius:50px;text-decoration:none;font-weight:700;z-index:1999}
+.ai-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#be185d,#d97706);color:#fff;border:none;padding:11px 16px;border-radius:50px;font-weight:700;cursor:pointer;z-index:2000}
+.ai-window{display:none;position:fixed;bottom:70px;right:20px;width:300px;background:#1f0a14;border:2px solid #fbbf24;border-radius:14px;z-index:2001;overflow:hidden;flex-direction:column}
+.ai-header{background:linear-gradient(135deg,#be185d,#b45309);padding:10px 14px;display:flex;justify-content:space-between;font-weight:700}
+.ai-messages{padding:10px;height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.bot-msg{background:#4c0519;color:#fce7f3;padding:8px;border-radius:8px;align-self:flex-start}
+.ai-questions{padding:8px;background:#12060c;display:flex;flex-wrap:wrap;gap:5px}
+.q-chip{background:rgba(251,191,36,.16);border:1px solid #fbbf24;color:#fde68a;padding:4px 8px;border-radius:12px;font-size:11px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">منصة <span>مس أميرة</span> للغة العربية 🖋️</div>
+  <div class="nav-btns">
+    <button class="btn-login" onclick="openM('loginM')">تسجيل دخول</button>
+    <button class="btn-reg" onclick="openM('regM')">حساب جديد</button>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-text">
+    <div class="brand-title">منصة مس أميرة 📖</div>
+    <div class="slogan">مع مس أميرة.. اللغة العربية متعة وإبداع وتفوق!</div>
+    <h1>هتقفّل <span class="dynamic" id="word">النحو والإعراب</span> بكل سهولة</h1>
+    <p>شرح مبسط وتأسيس قوي لجميع فروع اللغة العربية للمرحلتين الابتدائية والإعدادية + متابعة دورية مع ولي الأمر + تفعيل فوري.</p>
+    <a href="#grades" class="btn-main">اختر صفك الدراسي الآن</a>
+  </div>
+  <div class="t-card">
+    <div class="t-emblem">🖋️</div>
+    <h3>مس / أميرة</h3>
+    <p style="color:#fbbf24;font-size:14px;font-weight:bold;margin-top:4px">خبيرة تدريس اللغة العربية (ابتدائي وإعدادي)</p>
+  </div>
+</section>
+<h2 class="section-title" id="grades">باقات واشتراكات اللغة العربية</h2>
+<p class="section-sub">اختر نظام الاشتراك المناسب (باقة شهر أو باقة الترم)</p>
+<div class="plan-toggle">
+  <button class="toggle-btn active" id="bM" onclick="sw('m')">📅 باقة شهر</button>
+  <button class="toggle-btn" id="bT" onclick="sw('t')">🏆 باقة الترم</button>
+</div>
+<div class="grid">
+  <div class="card" data-g="الصف الرابع الابتدائي" data-m="100 جنيه" data-t="250 جنيه"><div><h3>الصف الرابع الابتدائي</h3><span class="tag">🌱 تأسيس القراءة والنحو</span><div class="price-tag">100 جنيه <small>/ باقة شهر</small></div><p>تأسيس القواعد النحوية والإملائية والقراءة المتحررة بأسلوب شيق.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+  <div class="card" data-g="الصف الخامس الابتدائي" data-m="100 جنيه" data-t="250 جنيه"><div><h3>الصف الخامس الابتدائي</h3><span class="tag">📖 نحو ونصوص وتعبير</span><div class="price-tag">100 جنيه <small>/ باقة شهر</small></div><p>شرح مبسط للمنهج الجديد وتدريبات شاملة على كل درس.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+  <div class="card" data-g="الصف السادس الابتدائي" data-m="120 جنيه" data-t="300 جنيه"><div><h3>الصف السادس الابتدائي</h3><span class="tag">⭐ الشهادة الابتدائية</span><div class="price-tag">120 جنيه <small>/ باقة شهر</small></div><p>إتقان النحو والإعراب وتأهيل شامل للمرحلة الإعدادية.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+  <div class="card" data-g="أولى إعدادي" data-m="150 جنيه" data-t="350 جنيه"><div><h3>أولى إعدادي</h3><span class="tag">🖋️ المنهج الجديد - لغة عربية</span><div class="price-tag">150 جنيه <small>/ باقة شهر</small></div><p>شرح تفصيلي للنحو والنصوص والقصة وحل امتحانات شاملة.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+  <div class="card" data-g="تانية إعدادي" data-m="150 جنيه" data-t="350 جنيه"><div><h3>تانية إعدادي</h3><span class="tag">📚 نحو وقصة ونصوص</span><div class="price-tag">150 جنيه <small>/ باقة شهر</small></div><p>تبسيط قواعد النحو وتدريب مكثف على القراءة والنصوص المتحررة.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+  <div class="card" data-g="تالتة إعدادي" data-m="180 جنيه" data-t="400 جنيه"><div><h3>تالتة إعدادي</h3><span class="tag">👑 الشهادة الإعدادية</span><div class="price-tag">180 جنيه <small>/ باقة شهر</small></div><p>معسكر الشهادة الإعدادية وحل امتحانات المحافظات والنماذج المتوقعة.</p></div><button onclick="opR(this)">اشترك وفعل الباقة فوراً</button></div>
+</div>
+<footer><p>جميع الحقوق محفوظة © منصة مس أميرة للغة العربية 2026 | للتواصل وواتساب: 01122233508</p></footer>
+
+<div id="loginM" class="modal"><div class="modal-box"><span class="close-x" onclick="clM('loginM')">&times;</span><h3 style="color:#fbbf24;margin-bottom:10px">تسجيل دخول الطالب</h3><input type="tel" id="lP" placeholder="رقم موبايل الطالب"><input type="password" placeholder="كلمة المرور"><button class="btn-instant" onclick="if(!document.getElementById('lP').value)return alert('اكتب رقمك');alert('تم الدخول بنجاح!');clM('loginM')">دخول</button></div></div><div id="regM" class="modal"><div class="modal-box"><span class="close-x" onclick="clM('regM')">&times;</span><h3 style="color:#fbbf24;margin-bottom:8px">تسجيل حساب جديد</h3><input type="text" id="rN1" placeholder="اسم الطالب ثلاثي"><input type="tel" id="rP1" placeholder="رقم موبايل الطالب"><input type="tel" id="rPar" placeholder="رقم موبايل ولي الأمر (للمتابعة)"><input type="text" id="rAdr" placeholder="العنوان بالكامل (القرية / المركز / المحافظة)"><select><option>الصف الرابع الابتدائي</option><option>الصف الخامس الابتدائي</option><option>الصف السادس الابتدائي</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select><input type="password" placeholder="كلمة المرور"><button class="btn-instant" onclick="if(!document.getElementById('rN1').value||!document.getElementById('rPar').value||!document.getElementById('rAdr').value)return alert('من فضلك أكمل بيانات الطالب ورقم ولي الأمر والعنوان!');alert('تم إنشاء الحساب وتسجيل بيانات ولي الأمر والعنوان بنجاح!');clM('regM')">تسجيل الآن</button></div></div>
+<div id="refM" class="modal"><div class="modal-box"><span class="close-x" onclick="clM('refM')">&times;</span><h3 style="color:#fbbf24;margin-bottom:6px">🧾 بوابة الدفع الفوري</h3><p id="mInf" style="color:#fbcfe8;font-weight:bold;margin-bottom:6px"></p><input type="text" placeholder="اسم الطالب ثلاثي"><input type="tel" placeholder="رقم موبايل ولي الأمر"><input type="text" placeholder="العنوان (المركز / المحافظة)"><div class="ref-box"><small style="color:#fef3c7">الرقم المرجعي للدفع في فوري / المحفظة:</small><div class="ref-code" id="rN">88492014932</div><small style="color:#4ade80">✅ تفعيل أوتوماتيك في نفس الثانية</small></div><button class="btn-instant" onclick="alert('🎉 تم تأكيد الدفع وتفعيل الباقة فوراً!');clM('refM')">⚡ تأكيد وتفعيل</button></div></div>
+
+<a href="https://wa.me" target="_blank" class="wa-float">💬 واتساب: 01122233508</a>
+<button class="ai-btn" onclick="tgA()">🤖 المساعد الذكي</button>
+<div class="ai-window" id="aiW"><div class="ai-header"><span>🤖 مساعد مس أميرة</span><span style="cursor:pointer" onclick="tgA()">&times;</span></div><div class="ai-messages" id="aiM"><div class="bot-msg">أهلاً بيك في منصة مس أميرة للغة العربية! 🖋️ اختار سؤالك:</div></div><div class="ai-questions"><button class="q-chip" onclick="akA('s')">الأسعار؟</button><button class="q-chip" onclick="akA('t')">التفعيل؟</button><button class="q-chip" onclick="akA('g')">متابعة ولي الأمر؟</button></div></div>
+
+<script>
+const w=["النحو والإعراب","القراءة المتحررة","النصوص والأدب","التعبير الإبداعي"];let idx=0;setInterval(()=>{idx=(idx+1)%w.length;document.getElementById("word").innerText=w[idx]},1800);
+let cp='m';
+function sw(t){cp=t;document.getElementById('bM').classList.toggle('active',t==='m');document.getElementById('bT').classList.toggle('active',t==='t');document.querySelectorAll('.card').forEach(c=>{c.querySelector('.price-tag').innerHTML=(t==='m')?`${c.dataset.m} <small>/ باقة شهر</small>`:`${c.dataset.t} <small>/ باقة الترم</small>`})}
+function openM(id){document.getElementById(id).style.display="flex"}
+function clM(id){document.getElementById(id).style.display="none"}
+function opR(b){const c=b.closest('.card');const p=(cp==='m')?c.dataset.m+" (شهر)":c.dataset.t+" (ترم)";document.getElementById("mInf").innerText=`${c.dataset.g} — ${p}`;document.getElementById("rN").innerText=Math.floor(10000000000+Math.random()*90000000000);openM("refM")}
+function tgA(){const w=document.getElementById("aiW");w.style.display=(w.style.display==="flex")?"none":"flex"}
+function akA(q){const b=document.getElementById("aiM");let r=q==='s'?"باقات الشهر تبدأ من 100ج لابتدائي و150ج لإعدادي، وباقات الترم بخصم مميز!":q==='t'?"الدفع بالرقم المرجعي في فوري أو المحفظة والتفعيل بيتم في نفس الثانية!":"يتم تسجيل رقم ولي الأمر والعنوان لإرسال تقارير المستوى والدرجات بانتظام.";b.innerHTML+=`<div class="bot-msg">${r}</div>`;b.scrollTop=b.scrollHeight}
+</script>
+</body>
+</html>

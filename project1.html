@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشويات أبو أنس | تصميم شركة دنتستر</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0e0e0e;
+            --card-bg: #181818;
+            --primary: #ff4500; /* برتقالي ناري */
+            --secondary: #ffb703; /* ذهبي ملكي */
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* ================= الدخلة السينمائية ================= */
+        #cinematic-intro {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2b0900 0%, #050505 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+
+        #cinematic-intro.hide-intro {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-fire {
+            font-size: 4rem;
+            animation: pulseFire 1.5s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .intro-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff4500, #ffb703, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: zoomInTitle 1.2s forwards 0.3s;
+        }
+
+        .intro-sub {
+            color: #ddd;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeInText 1s forwards 0.9s;
+        }
+
+        .intro-brand {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInText 1s forwards 1.2s;
+        }
+
+        @keyframes pulseFire {
+            from { transform: scale(1); filter: drop-shadow(0 0 10px #ff4500); }
+            to { transform: scale(1.15); filter: drop-shadow(0 0 25px #ffb703); }
+        }
+
+        @keyframes zoomInTitle {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        /* ================= الهيدر ================= */
+        header {
+            background: linear-gradient(135deg, #c92a00, #ff7b00);
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.35);
+            position: relative;
+        }
+
+        .admin-trigger {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.4);
+        }
+
+        /* ================= الأقسام ================= */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 15px;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            background: rgba(14, 14, 14, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .cat-btn {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border: 1px solid #333;
+            padding: 8px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        /* ================= شبكة المنتجات ================= */
+        .menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #262626;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--secondary);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 900;
+        }
+
+        .add-btn {
+            background: linear-gradient(45deg, var(--primary), #ff7b00);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= شريط السلة ================= */
+        .cart-bar {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 600px;
+            background: linear-gradient(45deg, #d83600, #ff6a00);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.5);
+            cursor: pointer;
+            z-index: 200;
+        }
+
+        .cart-bar.hidden { display: none; }
+
+        /* ================= نافذة الإدارة البسيطة ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 500;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--secondary);
+        }
+
+        .modal-content h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #111;
+            color: white;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .agency-footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .agency-footer span { color: var(--secondary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- الدخلة السينمائية -->
+    <div id="cinematic-intro">
+        <div class="intro-fire">🔥</div>
+        <div class="intro-title">مشويات أبو أنس</div>
+        <div class="intro-sub">تجربة مشويات ملكية على الفحم</div>
+        <div class="intro-brand">POWERED BY DENTSTER</div>
+    </div>
+
+    <header>
+        <button class="admin-trigger" onclick="openAdmin()">⚙️ الإدارة</button>
+        <h1>🔥 مشويات أبو أنس 🔥</h1>
+        <p>أصل المشويات على الفحم.. طعم يرد الروح!</p>
+    </header>
+
+    <div class="categories">
+        <button class="cat-btn active" data-cat="all">الكل</button>
+        <button class="cat-btn" data-cat="grills">مشويات على الفحم</button>
+        <button class="cat-btn" data-cat="meals">وجبات التوفير</button>
+        <button class="cat-btn" data-cat="salads">سلطات ومقبلات</button>
+    </div>
+
+    <main class="menu-container" id="menu-grid"></main>
+
+    <div class="agency-footer">
+        تم التصميم والتطوير بواسطة شركة <span>دنتستر (Dentster)</span> لتطوير المنصات
+    </div>
+
+    <div class="cart-bar hidden" id="cart-bar" onclick="sendOrderWhatsApp()">
+        <div><strong id="cart-count">0</strong> أصناف في طلبك</div>
+        <div>إتمام الطلب واتساب (<strong id="cart-total">0</strong> ج.م) ⬅️</div>
+    </div>
+
+    <!-- نافذة إضافة صنف جديد للإدارة -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <h3>إضافة صنف جديد للمنيو</h3>
+            <input type="text" id="new-name" placeholder="اسم الوجبة (مثلاً: ريش ضاني)">
+            <input type="text" id="new-desc" placeholder="وصف الوجبة">
+            <input type="number" id="new-price" placeholder="السعر بالجنيه">
+            <select id="new-cat">
+                <option value="grills">مشويات على الفحم</option>
+                <option value="meals">وجبات التوفير</option>
+                <option value="salads">سلطات ومقبلات</option>
+            </select>
+            <div class="modal-btns">
+                <button class="add-btn" style="flex:1" onclick="addNewProduct()">حفظ الصنف</button>
+                <button class="cat-btn" onclick="closeAdmin()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تشغيل وإخفاء الدخلة السينمائية بعد 2.5 ثانية
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('cinematic-intro').classList.add('hide-intro');
+            }, 2500);
+        });
+
+        // بيانات المنيو الافتراضية
+        var defaultProducts = [
+            {
+                name: "كيلو مشويات مشكل أبو أنس",
+                desc: "كباب، كفتة ضاني، شيش طاووق، وريش مشوية على الفحم مع أرز بسمتي وسلطات.",
+                price: 650,
+                category: "grills",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "نصف فرخة شيش على الفحم",
+                desc: "متبلة بخلطة أبو أنس السرية ومشوية ببطء، تقدم مع ثومية وعيش ساخن.",
+                price: 185,
+                category: "grills",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "وجبة الوحش الفردية",
+                desc: "ربع كفتة + ربع شيش طاووق + أرز بسمتي بالمكسرات + سلطة طحينة وبيبسي.",
+                price: 210,
+                category: "meals",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "طرب ضاني مخصوص",
+                desc: "كفتة متبلة ملفوفة بالمنديل الضاني ومشوية على نار هادئة.",
+                price: 480,
+                category: "grills",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "سلطة طحينة بالسمسم",
+                desc: "طحينة بلدي خام متبلة بالليمون والكمون وزيت الزيتون.",
+                price: 25,
+                category: "salads",
+                img: "https://unsplash.com"
+            }
+        ];
+
+        var products = JSON.parse(localStorage.getItem('aboanas_menu')) || defaultProducts;
+        var cart = [];
+
+        // عرض الأصناف بطريقة آمنة 100% بدون أي علامات معقدة
+        function renderMenu(filter) {
+            if (!filter) filter = 'all';
+            var grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            for (var i = 0; i < products.length; i++) {
+                var item = products[i];
+                if (filter !== 'all' && item.category !== filter) continue;
+
+                var card = document.createElement('div');
+                card.className = 'menu-card';
+
+                var img = document.createElement('img');
+                img.className = 'card-img';
+                img.src = item.img || "https://unsplash.com";
+                img.alt = item.name;
+
+                var body = document.createElement('div');
+                body.className = 'card-body';
+
+                var info = document.createElement('div');
+                var title = document.createElement('h3');
+                title.className = 'card-title';
+                title.textContent = item.name;
+
+                var desc = document.createElement('p');
+                desc.className = 'card-desc';
+                desc.textContent = item.desc;
+
+                info.appendChild(title);
+                info.appendChild(desc);
+
+                var footer = document.createElement('div');
+                footer.className = 'card-footer';
+
+                var price = document.createElement('span');
+                price.className = 'price';
+                price.textContent = item.price + ' ج.م';
+
+                var btn = document.createElement('button');
+                btn.className = 'add-btn';
+                btn.textContent = '+ أضف للطلب';
+                btn.setAttribute('data-index', i);
+                btn.onclick = function() {
+                    var idx = this.getAttribute('data-index');
+                    addToCart(products[idx]);
+                };
+
+                footer.appendChild(price);
+                footer.appendChild(btn);
+
+                body.appendChild(info);
+                body.appendChild(footer);
+
+                card.appendChild(img);
+                card.appendChild(body);
+                grid.appendChild(card);
+            }
+        }
+
+        function addToCart(item) {
+            cart.push(item);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            var bar = document.getElementById('cart-bar');
+            var countEl = document.getElementById('cart-count');
+            var totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            countEl.textContent = cart.length;
+            var total = 0;
+            for (var i = 0; i < cart.length; i++) {
+                total += Number(cart[i].price);
+            }
+            totalEl.textContent = total;
+        }
+
+        function sendOrderWhatsApp() {
+            if (cart.length === 0) return;
+            var phone = "201000000000"; // ضع رقم المطعم هنا
+            var message = "أهلاً مشويات أبو أنس، حابب أطلب:\n";
+            var total = 0;
+
+            for (var i = 0; i < cart.length; i++) {
+                message += (i + 1) + "- " + cart[i].name + " (" + cart[i].price + " ج.م)\n";
+                total += Number(cart[i].price);
+            }
+            message += "\nالإجمالي: " + total + " ج.م";
+
+            var url = "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+
+        // أزرار الأقسام
+        var catBtns = document.querySelectorAll('.cat-btn');
+        for (var j = 0; j < catBtns.length; j++) {
+            catBtns[j].addEventListener('click', function() {
+                for (var k = 0; k < catBtns.length; k++) {
+                    catBtns[k].classList.remove('active');
+                }
+                this.classList.add('active');
+                renderMenu(this.getAttribute('data-cat'));
+            });
+        }
+
+        // وظائف لوحة الإدارة السريعة
+        function openAdmin() {
+            var pass = prompt("أدخل كلمة مرور الإدارة (اكتب 1234):");
+            if (pass === "1234") {
+                document.getElementById('admin-modal').style.display = 'flex';
+            } else if (pass !== null) {
+                alert("كلمة المرور غير صحيحة!");
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function addNewProduct() {
+            var name = document.getElementById('new-name').value;
+            var desc = document.getElementById('new-desc').value;
+            var price = document.getElementById('new-price').value;
+            var cat = document.getElementById('new-cat').value;
+
+            if (!name || !price) {
+                alert("من فضلك اكتب اسم الوجبة والسعر");
+                return;
+            }
+
+            products.unshift({
+                name: name,
+                desc: desc || "وجبة مميزة من مشويات أبو أنس",
+                price: Number(price),
+                category: cat,
+                img: "https://unsplash.com"
+            });
+
+            localStorage.setItem('aboanas_menu', JSON.stringify(products));
+            renderMenu('all');
+            closeAdmin();
+            alert("تمت إضافة الوجبة بنجاح!");
+        }
+
+        renderMenu('all');
+    </script>
+</body>
+</html>
