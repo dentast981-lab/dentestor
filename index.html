@@ -115,19 +115,28 @@
   <div class="projects" id="projectsList"></div>
 </div>
 
-<a class="floating-wa" href="https://wa.meً%20يا%20يوسف،%20شوفت%20معرض%20أعمال%20Dentestor%20وعايز%20أستفسر%20عن%20تصميم%20منصة" target="_blank">
+<a class="floating-wa" href="https://wa.me/201096062387?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AD%D8%A7%D8%AC%D8%A9%20%D8%B2%D9%8A%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20Dentestor" target="_blank" rel="noopener">
   تواصل على واتساب لطلب مشروعك
 </a>
 
 <script>
+  const JOKER_URL = 'PENDING'; // لينك متجر JOKER FRAGRANCE — يتحدّث بعد النشر
   const PROJECTS = [
+    {
+      title: "متجر JOKER FRAGRANCE للعطور",
+      tag: "متجر عطور فاخر",
+      bg: "linear-gradient(135deg, #1C1C22, #2C0D13)",
+      banner: "JOKER FRAGRANCE", color: "#E5B95C", size: 17,
+      desc: "متجر عطور بلمسة فخمة: دخلة سينمائية، كتالوج برفانات بصور حقيقية، سلة وحساب عميل، وطلب على واتساب.",
+      link: JOKER_URL
+    },
     {
       title: "متجر إيطاليانو — ITALIANO",
       tag: "متجر ملابس فاخر",
       bg: "linear-gradient(135deg, #1E1E1E, #090909)",
       banner: "ITALIANO", color: "#E5B95C",
       desc: "متجر ملابس رجالي بتصميم أسود وذهبي، اختيار مقاسات وألوان، وسلة مشتريات ذكية.",
-      link: "italiano.html"
+      link: "Italiano.html"
     },
     {
       title: "متجر كابتن كيرلس إسكندر",
@@ -138,35 +147,35 @@
       link: "keroles.html"
     },
     {
-      title: "نموذج موقع / منصة (1)",
-      tag: "تصميم مخصص",
-      bg: "linear-gradient(135deg, #1E3A8A, #172554)",
-      banner: "PROJECT 01", color: "#93C5FD",
-      desc: "نموذج موقع إلكتروني متجاوب مع شاشات الموبايل والكمبيوتر.",
+      title: "مشويات أبو أنس",
+      tag: "مطعم ومشويات",
+      bg: "linear-gradient(135deg, #7C2D12, #431407)",
+      banner: "ABU ANAS", color: "#FDBA74",
+      desc: "منيو إلكتروني كامل بصور الأطباق والأسعار، وطلب مباشر على واتساب بدل المكالمات.",
       link: "project1.html"
     },
     {
-      title: "نموذج موقع / منصة (2)",
-      tag: "تصميم مخصص",
-      bg: "linear-gradient(135deg, #064E3B, #022C22)",
-      banner: "PROJECT 02", color: "#6EE7B7",
-      desc: "نموذج موقع إلكتروني بواجهة مستخدم عصرية وسريعة.",
+      title: "مارشميلو — MARSHMELLO",
+      tag: "حلويات وكافيه",
+      bg: "linear-gradient(135deg, #831843, #4C0519)",
+      banner: "MARSHMELLO", color: "#F9A8D4",
+      desc: "منيو حلويات ووافل بصور شهية وتصميم دافئ، جاهز للطلب من الموبايل.",
       link: "project2.html"
     },
     {
-      title: "نموذج موقع / منصة (3)",
-      tag: "تصميم مخصص",
+      title: "منصة مس أميرة — لغة عربية",
+      tag: "منصة تعليمية",
       bg: "linear-gradient(135deg, #4C1D95, #2E1065)",
-      banner: "PROJECT 03", color: "#C4B5FD",
-      desc: "نموذج موقع تفاعلي قابل للتعديل حسب نشاط العميل.",
+      banner: "MISS AMIRA", color: "#C4B5FD",
+      desc: "منصة تعليمية باسم المدرسة: حساب لكل طالب، دروس وفيديوهات محمية، وامتحانات بتصحيح تلقائي.",
       link: "project3.html"
     },
     {
-      title: "نموذج موقع / منصة (4)",
-      tag: "تصميم مخصص",
-      bg: "linear-gradient(135deg, #7C2D12, #431407)",
-      banner: "PROJECT 04", color: "#FDBA74",
-      desc: "نموذج موقع إلكتروني متكامل الأركان.",
+      title: "معرض الهواري للدراجات",
+      tag: "متجر دراجات",
+      bg: "linear-gradient(135deg, #0F2942, #091524)",
+      banner: "EL-HAWARY", color: "#93C5FD",
+      desc: "متجر دراجات بكتالوج مقسّم بالأقسام، مواصفات وأسعار، وتواصل مباشر مع المعرض.",
       link: "project4.html"
     }
   ];
@@ -175,14 +184,16 @@
     <div class="card">
       <div class="card-banner" style="background: ${p.bg}">
         <span class="card-tag">${p.tag}</span>
-        <h2 style="color: ${p.color}; letter-spacing: 2px; font-size: 22px;">${p.banner}</h2>
+        <h2 style="color: ${p.color}; letter-spacing: 1.5px; font-size: ${p.size || 22}px;">${p.banner}</h2>
       </div>
       <div class="card-body">
         <div class="card-title">${p.title}</div>
         <p class="card-desc">${p.desc}</p>
         <div class="actions">
-          <a href="${p.link}" class="btn-demo">معاينة حية 👁️</a>
-          <a href="https://wa.me{encodeURIComponent(p.title)}" class="btn-order">اطلب زيه</a>
+          ${(p.link && p.link !== 'PENDING')
+            ? `<a href="${p.link}" class="btn-demo">معاينة حية 👁️</a>`
+            : `<span class="btn-demo" style="opacity:.5;cursor:default">قريبًا ⏳</span>`}
+          <a href="https://wa.me/201096062387?text=${encodeURIComponent('عايز حاجة زي: ' + p.title)}" class="btn-order" target="_blank" rel="noopener">اطلب زيه</a>
         </div>
       </div>
     </div>
