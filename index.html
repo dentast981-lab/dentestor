@@ -120,15 +120,71 @@
 </a>
 
 <script>
-  const JOKER_URL = 'PENDING'; // لينك متجر JOKER FRAGRANCE — يتحدّث بعد النشر
+  const DEMO_BASE = 'https://dentast981-lab.github.io/demos/';
   const PROJECTS = [
     {
       title: "متجر JOKER FRAGRANCE للعطور",
-      tag: "متجر عطور فاخر",
+      tag: "متجر عطور",
       bg: "linear-gradient(135deg, #1C1C22, #2C0D13)",
       banner: "JOKER FRAGRANCE", color: "#E5B95C", size: 17,
-      desc: "متجر عطور بلمسة فخمة: دخلة سينمائية، كتالوج برفانات بصور حقيقية، سلة وحساب عميل، وطلب على واتساب.",
-      link: JOKER_URL
+      desc: "متجر عطور بلمسة فخمة: دخلة سينمائية، كتالوج بصور حقيقية، سلة وحساب عميل، وطلب على واتساب.",
+      link: DEMO_BASE + "joker/"
+    },
+    {
+      title: "متجر زمزم للعطور",
+      tag: "متجر عطور",
+      bg: "linear-gradient(135deg, #12251E, #070F0C)",
+      banner: "ZAMZAM PERFUME", color: "#E9C97A", size: 18,
+      desc: "برفانات مركّبة بجودة عالية: أقسام ومقاسات وعروض، سلة، وتثبيت التطبيق على الشاشة.",
+      link: DEMO_BASE + "zamzam/"
+    },
+    {
+      title: "منصة مس هالة زين — التاريخ",
+      tag: "منصة تعليمية",
+      bg: "linear-gradient(135deg, #3B1B6B, #1B0C33)",
+      banner: "MISS HALA", color: "#C9B3FF",
+      desc: "منصة للمرحلة الإعدادية: حساب لكل طالب، دروس ومذكرات، امتحانات، ولوحة تحكم للمدرسة.",
+      link: DEMO_BASE + "hala/"
+    },
+    {
+      title: "أكاديمية إتقان التعليمية",
+      tag: "منصة تعليمية",
+      bg: "linear-gradient(135deg, #1B4F9C, #0B2349)",
+      banner: "ITQAN", color: "#9CC4FF",
+      desc: "أكاديمية أونلاين بكورسات وفيديوهات محمية، حساب لكل طالب، وتقارير ولوحة تحكم.",
+      link: DEMO_BASE + "itqan/"
+    },
+    {
+      title: "المروة لتأسيس نور البيان",
+      tag: "منصة تعليمية",
+      bg: "linear-gradient(135deg, #123E82, #0A2247)",
+      banner: "EL MARWA", color: "#A8C8FF",
+      desc: "منصة تأسيس أونلاين بمستويات وكورسات، مع حساب طالب وتقرير لولي الأمر.",
+      link: DEMO_BASE + "marwa/"
+    },
+    {
+      title: "متجر كابتن كيرلس إسكندر",
+      tag: "متجر رياضي",
+      bg: "linear-gradient(135deg, #0F2942, #091524)",
+      banner: "CAP KEROLES", color: "#38BDF8",
+      desc: "متجر سنيكرز واكسسوارات وعطور بحساب عميل، عنوان بالقرية، ولوحة تحكم للمنتجات والطلبات.",
+      link: DEMO_BASE + "keroles/"
+    },
+    {
+      title: "أبو أنس للمشويات",
+      tag: "مطعم ومشويات",
+      bg: "linear-gradient(135deg, #7C2D12, #431407)",
+      banner: "ABU ANAS", color: "#FDBA74",
+      desc: "منيو إلكتروني كامل بصور الأطباق والأسعار، وطلب مباشر على واتساب بدل المكالمات.",
+      link: DEMO_BASE + "abu-anas/"
+    },
+    {
+      title: "مارشميلو — MARSHMELLO",
+      tag: "حلويات وكافيه",
+      bg: "linear-gradient(135deg, #831843, #4C0519)",
+      banner: "MARSHMELLO", color: "#F9A8D4",
+      desc: "منيو حلويات ووافل بصور شهية وتصميم دافئ، جاهز للطلب من الموبايل.",
+      link: DEMO_BASE + "marshmello/"
     },
     {
       title: "متجر إيطاليانو — ITALIANO",
@@ -137,30 +193,6 @@
       banner: "ITALIANO", color: "#E5B95C",
       desc: "متجر ملابس رجالي بتصميم أسود وذهبي، اختيار مقاسات وألوان، وسلة مشتريات ذكية.",
       link: "Italiano.html"
-    },
-    {
-      title: "متجر كابتن كيرلس إسكندر",
-      tag: "متجر رياضي",
-      bg: "linear-gradient(135deg, #0F2942, #091524)",
-      banner: "CAP KEROLES", color: "#38BDF8",
-      desc: "متجر رسمي لعرض السنيكرز والاكسسوارات والعطور بتجربة تصفح سريعة ومرتبة.",
-      link: "keroles.html"
-    },
-    {
-      title: "مشويات أبو أنس",
-      tag: "مطعم ومشويات",
-      bg: "linear-gradient(135deg, #7C2D12, #431407)",
-      banner: "ABU ANAS", color: "#FDBA74",
-      desc: "منيو إلكتروني كامل بصور الأطباق والأسعار، وطلب مباشر على واتساب بدل المكالمات.",
-      link: "project1.html"
-    },
-    {
-      title: "مارشميلو — MARSHMELLO",
-      tag: "حلويات وكافيه",
-      bg: "linear-gradient(135deg, #831843, #4C0519)",
-      banner: "MARSHMELLO", color: "#F9A8D4",
-      desc: "منيو حلويات ووافل بصور شهية وتصميم دافئ، جاهز للطلب من الموبايل.",
-      link: "project2.html"
     },
     {
       title: "منصة مس أميرة — لغة عربية",
